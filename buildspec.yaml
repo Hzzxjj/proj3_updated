@@ -4,20 +4,25 @@ phases:
   pre_build:
     commands:
       - echo Logging in to Amazon ECR...
-      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 914394607422.dkr.ecr.us-east-1.amazonaws.com
+      - aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 639850426965.dkr.ecr.us-west-2.amazonaws.com
+      - echo Build started on `date`
+      - echo Building the Docker image...
 
   build:
     commands:
+      - echo Build started on `date`
       - echo Building the Docker image...
-      - docker build -t coworking-analytics:1.0.0 ./analytics
-      - docker tag coworking-analytics:1.0.0 914394607422.dkr.ecr.us-east-1.amazonaws.com/coworking:1.0.0
-      - docker tag coworking-analytics:1.0.0 914394607422.dkr.ecr.us-east-1.amazonaws.com/coworking:latest
+      - docker build -t proj3-analytics:1.0.0 ./analytics
+      - docker tag proj3-analytics:1.0.0 639850426965.dkr.ecr.us-west-2.amazonaws.com/proj3:1.0.0
+      - docker tag proj3-analytics:1.0.0 639850426965.dkr.ecr.us-west-2.amazonaws.com/proj3:latest
 
   post_build:
     commands:
+      - echo Build completed on `date`
       - echo Pushing Docker images to ECR...
-      - docker push 914394607422.dkr.ecr.us-east-1.amazonaws.com/coworking:1.0.0
-      - docker push 914394607422.dkr.ecr.us-east-1.amazonaws.com/coworking:latest
+      - docker push 639850426965.dkr.ecr.us-west-2.amazonaws.com/proj3:1.0.0
+      - docker push 639850426965.dkr.ecr.us-west-2.amazonaws.com/proj3:latest
+      - echo Build and push completed successfully
 
 artifacts:
   files: '**/*'

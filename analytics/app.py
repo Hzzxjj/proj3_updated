@@ -1,5 +1,6 @@
 import logging
 import os
+import sys
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import datetime, timedelta
@@ -8,6 +9,15 @@ from sqlalchemy import and_, text
 from random import randint
 
 from config import app, db
+
+# Configure logging for CloudWatch
+logging.basicConfig(
+    level=logging.INFO,
+    format='[%(asctime)s] %(levelname)s in %(name)s: %(message)s',
+    handlers=[
+        logging.StreamHandler(sys.stdout)
+    ]
+)
 
 
 port_number = int(os.environ.get("APP_PORT", 5153))
@@ -80,6 +90,11 @@ def all_user_visits():
 scheduler = BackgroundScheduler()
 job = scheduler.add_job(get_daily_visits, 'interval', seconds=30)
 scheduler.start()
+
+# Log startup message
+app.logger.info("Analytics application started successfully")
+app.logger.info(f"Application running on port {port_number}")
+app.logger.info("Scheduled job will run every 30 seconds")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=port_number)
